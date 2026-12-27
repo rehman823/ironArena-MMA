@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-barlow), "Arial Narrow", sans-serif;
+  --animate-enter: enter 0.45s ease-out both;
+
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; }
+  }
+}
+
+@layer base {
+  :root { color-scheme: dark; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-red-500; }
+  h1, h2, h3 { @apply font-display font-black uppercase; }
+  button:not(:disabled), summary { cursor: pointer; }
+}
+
+@utility field {
+  @apply w-full border border-zinc-700 bg-zinc-950 px-4 py-3 text-base text-white placeholder:text-zinc-500 aria-invalid:border-red-500;
+}
